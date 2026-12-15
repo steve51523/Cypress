@@ -1,0 +1,183 @@
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+#cyp{
+  --bg:#edf0f4;--panel:#fff;--panel2:#f4f6f9;
+  --ink:#121a2e;--ink2:#4b566d;--ink3:#6b7589;
+  --line:#dfe4eb;--navy:#14284b;--navy2:#1d3763;--acc:#2357d4;
+  --accsoft:#dce6fb;--good:#0e7a55}
+#cyp, #cyp *{box-sizing:border-box;min-width:0}
+#cyp{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+#cyp .wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+#cyp .top{background:var(--navy);color:#fff;padding:clamp(28px,4vw,52px) 0 120px}
+#cyp .brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#c9d4ea;margin-bottom:28px}
+#cyp .brand b{color:#fff;font-weight:600}
+#cyp h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
+#cyp .lede{font-size:17px;color:#d5def0;max-width:62ch;margin:0}
+#cyp .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.16);border-radius:14px;overflow:hidden;margin-top:30px}
+#cyp .fg{background:var(--navy2);padding:18px 20px}
+#cyp .fg p{margin:0}
+#cyp .fg .l{font-size:13.5px;color:#c9d4ea}
+#cyp .fg .v{font-size:clamp(26px,3.4vw,36px);font-weight:700;line-height:1.15;margin-top:4px;white-space:nowrap}
+#cyp .fg .s{font-size:13px;color:#aab8d4;margin-top:2px}
+#cyp .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 1px 0 rgba(20,40,75,.04)}
+#cyp .reg{margin-top:-84px;position:relative}
+#cyp .ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+#cyp h2{font-size:22px;line-height:1.2;margin:0;font-weight:700}
+#cyp .muted{color:var(--ink3);font-size:14px;margin:0}
+#cyp .chart{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;align-items:end;height:220px;border-bottom:1px solid var(--line);padding-top:24px}
+#cyp .col{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative}
+#cyp .col .n{font-size:14px;font-weight:600;text-align:center;margin-bottom:6px}
+#cyp .col .stk{display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden}
+#cyp .col .held{background:var(--acc)}
+#cyp .col .sch{background:var(--accsoft);border:1.5px dashed var(--acc);border-bottom:0}
+#cyp .xl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:8px}
+#cyp .xl span{font-size:13px;color:var(--ink3);text-align:center;white-space:nowrap}
+#cyp .key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin-top:14px}
+#cyp .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#cyp .sec{padding:34px 0 0}
+#cyp .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#cyp h3.sub{font-size:14px;color:var(--ink3);font-weight:600;margin:18px 0 0}
+#cyp h3.sub:first-child{margin-top:0}
+#cyp .grid2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#cyp .grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+#cyp table{width:100%;border-collapse:collapse;font-size:15px}
+#cyp td,#cyp th{padding:11px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#cyp th{font-size:13.5px;color:var(--ink3);font-weight:600}
+#cyp td.n,#cyp th.n{text-align:right;padding-left:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cyp .big{color:var(--good);font-weight:700}
+#cyp .bars{display:grid;gap:12px}
+#cyp .bars.adv{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+@media(max-width:820px){#cyp .bars.adv{grid-template-columns:minmax(0,1fr)}}
+#cyp .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:15px}
+#cyp .bar .t{grid-column:1/-1;height:10px;background:var(--panel2);border-radius:99px;overflow:hidden}
+#cyp .bar .t span{display:block;height:100%;background:var(--acc);border-radius:99px}
+#cyp .bar .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2)}
+#cyp .hold{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+#cyp .ring{width:96px;height:96px}
+#cyp .prog{font-size:15px;color:var(--ink2);margin:0}
+#cyp .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;font-size:15px}
+#cyp .btn:focus-visible{outline:3px solid var(--accsoft);outline-offset:2px}
+#cyp .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#cyp .how h3{font-size:16px;margin:0 0 6px}
+#cyp .how p{margin:0;color:var(--ink2);font-size:15px}
+#cyp .foot{padding:34px 0 48px;color:var(--ink3);font-size:13.5px}
+#cyp .empty{color:var(--ink2);margin:0}
+@media(max-width:820px){#cyp .figs{grid-template-columns:repeat(2,minmax(0,1fr))}#cyp .grid2,#cyp .grid2e,#cyp .grid3,#cyp .how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#cyp .chart{gap:5px;height:180px}#cyp .xl{gap:5px}#cyp .xl span{font-size:11.5px}#cyp .col .n{font-size:12.5px}#cyp .fg{padding:14px}}
+@media(prefers-reduced-motion:no-preference){#cyp .col .stk{animation:grow .7s ease-out both;transform-origin:bottom}}
+@keyframes grow{from{transform:scaleY(0)}}
+#cyp h1,#cyp h2,#cyp h3,#cyp p{letter-spacing:normal;text-transform:none}
+#cyp .top{border-radius:16px}
+#cyp a.btn{color:#fff}
+#cyp .foot p{font-size:13.5px;line-height:1.55;color:var(--ink3)}
+#cyp .top h1{color:#fff;font-family:inherit}
+#cyp .top .lede{color:#d5def0}
+#cyp h2,#cyp h3{color:var(--ink);font-family:inherit}
+</style>
+<div id="cyp">
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span><b>Student Loan Steve</b> &#183; Steve Witter, CFP&#174;, CSLP&#174;</span><span id="cyp-upd">Loading the latest figures&#8230;</span></div>
+    <h1>Cypress employee student loan program</h1>
+    <p class="lede" id="cyp-lede">Private one-on-one student loan reviews for Cypress employees, and what they found.</p>
+    <div class="figs" id="cyp-figs"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel reg" aria-labelledby="cyp-regh">
+    <div class="ph"><h2 id="cyp-regh">Employee meetings</h2><p class="muted" id="cyp-regsub"></p></div>
+    <div class="chart" id="cyp-chart" role="img" aria-label="Employee meetings by month"></div>
+    <div class="xl" id="cyp-xl"></div>
+    <div class="key"><span><i style="background:var(--acc)"></i>Held</span><span><i style="background:var(--accsoft);border:1.5px dashed var(--acc)"></i>Scheduled</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="panel" aria-labelledby="cyp-advh"><div class="ph"><h2 id="cyp-advh">Advice given</h2><p class="muted">Share of reviewed employees who received each recommendation</p></div><div id="cyp-adv"></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="grid2e">
+      <div class="panel"><div class="ph"><h2>Federal loans</h2></div><div id="cyp-fed"></div></div>
+      <div class="panel"><div class="ph"><h2>Private loans</h2></div><div id="cyp-priv"></div></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <p style="margin:0 0 14px"><a class="btn" href="https://calendly.com/studentloansteve/cypress">Employees: book a meeting</a></p>
+    <p style="margin:0">Combined figures only: no names or individual details are shown. Forgiveness and savings are estimates compared with the 10-year Standard plan, in today's dollars, and assume forgiven balances are taxed as income under current law. Actual results depend on future income, family size and federal law.</p>
+  </div>
+</main>
+
+</div>
+<script>
+{
+const MIN=1;
+const $=id=>document.getElementById('cyp-'+id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'$'+Math.round(v||0).toLocaleString('en-US');
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'\u2013';
+
+function render(D){
+  const now=Date.now(), M=(D.meetings||[]).filter(m=>m.status!=='canceled'), C=D.cases||[];
+  const held=M.filter(m=>new Date(m.start).getTime()<now), sch=M.filter(m=>new Date(m.start).getTime()>=now);
+  const show=C.length>=MIN, wait='After the first review';
+  const fed=C.filter(c=>c.debt>0), fg=C.filter(c=>c.forgiven>0), pslf=C.filter(c=>c.pslf);
+  const sav=C.map(c=>Math.max(0,(c.stdPv||0)-(c.pv||0))+(c.privSave||0)), savTot=sav.reduce((a,b)=>a+b,0);
+  const upd=D.updated?new Date(D.updated):null;
+  $('upd').textContent=upd?'Updated '+upd.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'';
+
+  const fig=(l,v,s)=>`<div class="fg"><p class="l">${esc(l)}</p><p class="v">${esc(v)}</p><p class="s">${esc(s||'')}</p></div>`;
+  const priv=C.filter(c=>c.privDebt>0), inc=C.filter(c=>(c.agi||0)+(c.sagi||0)>0), tot=c=>(c.debt||0)+(c.privDebt||0), hh=c=>(c.agi||0)+(c.sagi||0);
+  const med=a=>{ if(!a.length) return 0; const b=[...a].sort((x,y)=>x-y), m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; };
+  const ok=a=>a.length>=MIN, hide=`Shown at ${MIN}+`;
+  $('figs').innerHTML=fig('Employees reviewed',String(C.length),`${M.length} meetings booked`)
+    +fig('Average student debt',show?money(avg(C.map(tot))):'\u2014',show&&ok(inc)?`${(med(inc.map(c=>tot(c)/hh(c)))*100).toFixed(0)}% of income (median)`:show?'':wait)
+    +fig('Projected forgiveness',show?money(fg.reduce((a,c)=>a+c.forgiven,0)):'\u2014',show?`${fg.length} employee${fg.length===1?'':'s'}`:wait)
+    +fig('Projected savings',show?money(savTot):'\u2014',show?"In today's dollars":wait);
+
+  const nowI=new Date().getFullYear()*12+new Date().getMonth();
+  const first=M.length?new Date(Math.min(...M.map(m=>new Date(m.start)))):new Date(), last=M.length?new Date(Math.max(...M.map(m=>new Date(m.start)))):new Date();
+  const i0=Math.min(first.getFullYear()*12+first.getMonth(),nowI-2), i1=Math.max(last.getFullYear()*12+last.getMonth(),nowI), months=[];
+  for(let i=i0;i<=i1&&months.length<18;i++){ const yy=Math.floor(i/12), mm=i%12, inM=m=>{ const d=new Date(m.start); return d.getFullYear()===yy&&d.getMonth()===mm; };
+    months.push({l:new Date(yy,mm,1).toLocaleString('en-US',{month:'short'})+(mm===0||!months.length?` \u2019${String(yy).slice(2)}`:''),h:held.filter(inM).length,s:sch.filter(inM).length}); }
+  const mx=Math.max(1,...months.map(m=>m.h+m.s));
+  $('chart').innerHTML=months.map(m=>{ const t=m.h+m.s, H=t?Math.max(8,t/mx*100):0;
+    return `<div class="col" title="${esc(m.l)}: ${m.h} held, ${m.s} scheduled"><span class="n">${t||''}</span><div class="stk" style="height:calc(${H}% - 26px)">${m.h?`<div class="held" style="flex:${m.h}"></div>`:''}${m.s?`<div class="sch" style="flex:${m.s}"></div>`:''}</div></div>`; }).join('');
+  $('xl').innerHTML=months.map(m=>`<span>${esc(m.l)}</span>`).join('');
+  $('regsub').textContent=`${held.length} held, ${sch.length} scheduled`;
+
+  const T=rows=>`<table><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n${r[2]?' big':''}">${esc(r[1])}</td></tr>`).join('')}</tbody></table>`;
+  const tally=(arr,key)=>{ const o={}; arr.forEach(c=>{ const k=key(c); if(k) o[k]=(o[k]||0)+1; }); return Object.entries(o).sort((a,b)=>b[1]-a[1]); };
+  const barz=(list,n)=>{ const m=Math.max(1,...list.map(x=>x[1])); return list.length?`<div class="bars">${list.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="v">${pct(v,n)}</span><span class="t"><span style="width:${(v/m*100).toFixed(1)}%"></span></span></div>`).join('')}</div>`:'<p class="empty">None yet.</p>'; };
+  if(!show){
+    const w='\u2014', note=`<p class="muted" style="margin-top:14px">Fills in after the first employee review.</p>`;
+    $('fed').innerHTML=T([['Average balance',w],['Average interest rate',w],['Average monthly payment',w],['Projected forgiveness',w],['Average forgiveness',w],["Average savings (today's dollars)",w]])+note;
+    $('priv').innerHTML=T([['Employees with private loans',w],['Average balance',w],['Average interest rate',w],['Would save by refinancing',w],['Total refinance savings',w]])+note;
+    $('adv').innerHTML=`<div class="bars adv">${['Go for long-term loan forgiveness','Pay off loans ASAP','Refinance private loans','Switch repayment plans','Change how you file taxes','Lowered monthly payment'].map(k=>`<div class="bar"><span>${esc(k)}</span><span class="v">\u2014</span><span class="t"><span style="width:0"></span></span></div>`).join('')}</div>`+note;
+    return;
+  }
+  const pay=fed.filter(c=>c.cur>0), refi=priv.filter(c=>c.privRefi), rt=priv.filter(c=>c.privRate>0);
+  $('fed').innerHTML=!fed.length?'<p class="empty">None yet.</p>':T([['Average balance',ok(fed)?money(avg(fed.map(c=>c.debt))):hide],['Average interest rate',ok(fed)?avg(fed.map(c=>c.rate)).toFixed(2)+'%':hide],
+    ['Average monthly payment',ok(pay)?`${money(avg(pay.map(c=>c.cur)))} \u2192 ${money(avg(pay.map(c=>c.first)))}`:hide],['Projected forgiveness',`${fg.length} of ${fed.length} employees`],['Average forgiveness',ok(fg)?money(avg(fg.map(c=>c.forgiven))):hide],
+    ["Average savings (today's dollars)",ok(fed)?money(avg(fed.map(c=>Math.max(0,(c.stdPv||0)-(c.pv||0))))):hide,1]]);
+  $('priv').innerHTML=!priv.length?'<p class="empty">No reviewed employees have private loans.</p>':T([['Employees with private loans',`${priv.length} of ${C.length}`],['Average balance',ok(priv)?money(avg(priv.map(c=>c.privDebt))):hide],['Average interest rate',ok(rt)?avg(rt.map(c=>c.privRate)).toFixed(2)+'%':hide],
+    ['Would save by refinancing',`${refi.length} of ${priv.length}`],['Total refinance savings',ok(refi)?money(refi.reduce((a,c)=>a+(c.privSave||0),0)):hide,1]]);
+  const core=p=>{ const t=String(p||'').toLowerCase(); return /refinanc|keep private/.test(t)?'':/switch/.test(t)?'mix':/paye/.test(t)?'paye':/\bibr\b/.test(t)?'ibr':/\brap\b/.test(t)?'rap':/icr/.test(t)?'icr':/save/.test(t)?'save':/extended/.test(t)?'ext':/graduated/.test(t)?'grad':/standard/.test(t)?'std':t; };
+  const kp=fed.filter(c=>c.curPlan&&core(c.plan)), sw=kp.filter(c=>{ const cur=String(c.curPlan).split(/ and /).map(core); return !cur.includes(core(c.plan))||cur.length>1; });
+  const mar=C.filter(c=>c.married), chf=mar.filter(c=>c.curFiling&&c.curFiling!=='None'?(c.filing==='MFS')!==(c.curFiling==='MFS'):c.filing==='MFS');
+  const ADV=[
+    ['Go for long-term loan forgiveness',fed.filter(c=>c.end==='idr').length,fed.length],
+    ['Pay off loans ASAP',fed.filter(c=>c.end!=='idr').length,fed.length],
+    ['Refinance private loans',priv.filter(c=>c.privRefi).length,priv.length],
+    ['Switch repayment plans',sw.length,kp.length],
+    ['Change how you file taxes',chf.length,mar.length],
+    ['Lowered monthly payment',fed.filter(c=>c.cur>0&&c.first<c.cur-5).length,fed.filter(c=>c.cur>0).length]
+  ].filter(a=>a[2]>0&&a[1]>0);
+  $('adv').innerHTML=ADV.length?`<div class="bars adv">${ADV.map(([k,v,n])=>`<div class="bar"><span>${esc(k)}</span><span class="v">${v} of ${n} \u00b7 ${pct(v,n)}</span><span class="t"><span style="width:${(v/n*100).toFixed(1)}%"></span></span></div>`).join('')}</div>`:'<p class="empty">No recommendations yet.</p>';
+}
+
+fetch('https://raw.githubusercontent.com/steve51523/Cypress/main/data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{ $('upd').textContent='Figures could not be loaded right now.'; });
+}
+</script>
