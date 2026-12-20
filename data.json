@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T00:03:51-05:00",
+ "updated": "2026-12-20T00:03:47-05:00",
  "bookingUrl": "https://calendly.com/studentloansteve/cypress",
  "meetings": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "start": "2026-12-18T17:30:00Z",
-   "status": "active"
+   "status": "canceled"
   },
   {
    "start": "2026-12-21T17:30:00Z",
@@ -141,7 +141,7 @@
    "months": 98,
    "privDebt": 0,
    "privSave": 0,
-   "privRate": 0.0,
+   "privRate": 0,
    "privPay": 0,
    "privRefi": false,
    "privNewPay": 0,
@@ -167,7 +167,7 @@
    "months": 91,
    "privDebt": 0,
    "privSave": 0,
-   "privRate": 0.0,
+   "privRate": 0,
    "privPay": 0,
    "privRefi": false,
    "privNewPay": 0,
