@@ -201,7 +201,7 @@ function render(D){
   $('h1').textContent='What Cypress employees gained from their student loan reviews';
   const cost=C.length*FEE;
   $('figs').innerHTML=fig('Projected savings',money(all),`In today's dollars · Federal ${money(poSav+foSav)} · Private ${money(rfSav)}`,1)
-    +fig('Student debt reviewed',money(debtTot),`Federal ${money(fedTot)} · Private ${money(privTot)}`)
+    +fig('Student debt reviewed',money(debtTot),[C.length?`Average ${money(debtTot/C.length)} per employee`:'',fed.length?`Federal ${money(avg(fed,c=>c.debt))}`:'',priv.length?`Private ${money(avg(priv,c=>c.privDebt))} (${priv.length} with Private loans)`:''].filter(Boolean).join(' · '))
     +fig('Projected forgiveness',money(sum(fg,c=>c.forgiven)),fg.length?`${emp(fg.length)}, ${money(avg(fg,c=>c.forgiven))} each on average · future dollars, in about ${yrs} years`:'None projected yet')
     +fig('Return on the benefit',cost&&all>0?`${Math.round(all/cost)} to 1`:'—',cost&&all>0?`${money(all/cost)} saved per $1 spent · across ${emp(C.length)} reviewed`:'After the first review');
 
