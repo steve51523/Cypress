@@ -93,7 +93,9 @@
    "privPay": 1214,
    "privRefi": true,
    "privNewPay": 1189,
-   "privVar": false
+   "privVar": false,
+   "inc27": 25000,
+   "sinc27": 0
   },
   {
    "debt": 132135,
@@ -119,7 +121,9 @@
    "privPay": 609,
    "privRefi": false,
    "privNewPay": 0,
-   "privVar": false
+   "privVar": false,
+   "inc27": 69000,
+   "sinc27": 0
   },
   {
    "debt": 69651,
@@ -145,7 +149,9 @@
    "privPay": 0,
    "privRefi": false,
    "privNewPay": 0,
-   "privVar": false
+   "privVar": false,
+   "inc27": 71000,
+   "sinc27": 0
   },
   {
    "debt": 101561,
@@ -171,7 +177,9 @@
    "privPay": 0,
    "privRefi": false,
    "privNewPay": 0,
-   "privVar": false
+   "privVar": false,
+   "inc27": 69000,
+   "sinc27": 0
   },
   {
    "debt": 67996,
@@ -197,7 +205,9 @@
    "privPay": 476,
    "privRefi": false,
    "privNewPay": 0,
-   "privVar": false
+   "privVar": false,
+   "inc27": 52000,
+   "sinc27": 0
   },
   {
    "debt": 47097,
@@ -223,7 +233,9 @@
    "privPay": 0,
    "privRefi": false,
    "privNewPay": 0,
-   "privVar": false
+   "privVar": false,
+   "inc27": 69500,
+   "sinc27": 0
   },
   {
    "debt": 51355,
@@ -249,7 +261,9 @@
    "privPay": 0,
    "privRefi": false,
    "privNewPay": 0,
-   "privVar": false
+   "privVar": false,
+   "inc27": 77000,
+   "sinc27": 57000
   },
   {
    "debt": 11606,
@@ -275,7 +289,9 @@
    "privPay": 552,
    "privRefi": false,
    "privNewPay": 0,
-   "privVar": false
+   "privVar": false,
+   "inc27": 108000,
+   "sinc27": 95000
   }
  ]
 }
