@@ -25,12 +25,12 @@
 #cyp .fg .l{font-size:13.5px;color:#c9d4ea}#cyp .fg .v{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.15;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #cyp .fg.hi{background:#fff;color:#14284b}#cyp .fg.hi .v{color:#14284b;font-size:clamp(30px,3.6vw,40px)}#cyp .fg.hi .l{color:#14284b;font-weight:600}#cyp .fg.hi .s{color:#4b566d}
 #cyp .fg .s{font-size:13px;color:#aab8d4;margin-top:2px}
-#cyp .avgrow{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:1px;background:rgba(255,255,255,.16)}
-#cyp .avgrow>*{background:#264578;padding:16px 20px}
-#cyp .avgrow .at{display:flex;align-items:center;font-size:15px;font-weight:700;color:#fff;line-height:1.3}
-#cyp .avgrow .al{font-size:13.5px;color:#c9d4ea}
-#cyp .avgrow .av{font-size:clamp(24px,2.6vw,30px);font-weight:700;color:#fff;line-height:1.15;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
-#cyp .avgrow .an{font-size:13px;color:#aab8d4;margin-top:2px}
+#cyp .lstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+#cyp .ls{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+#cyp .ls.hi{background:var(--navy);border-color:var(--navy);color:#fff}
+#cyp .ls .l{font-size:13.5px;color:var(--ink3)}#cyp .ls.hi .l{color:#c9d4ea;font-weight:600}
+#cyp .ls .v{font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.15;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cyp .ls .s{font-size:13px;color:var(--ink3);margin-top:2px}#cyp .ls.hi .s{color:#aab8d4}
 #cyp .cmp{background:var(--panel);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,30px);box-shadow:0 20px 50px rgba(0,0,0,.25)}
 #cyp .cmp h2{font-size:20px}#cyp .cmp .muted{margin-top:4px}
 #cyp .cr{margin-top:20px}
@@ -95,8 +95,8 @@
 #cyp .btn:focus-visible{outline:3px solid var(--accsoft);outline-offset:2px}
 #cyp .empty{color:var(--ink2)}
 #cyp .foot{padding:clamp(32px,4vw,48px) 0 48px;color:var(--ink3);font-size:13.5px;max-width:90ch}
-@media(max-width:900px){#cyp .grid2,#cyp .paths{grid-template-columns:minmax(0,1fr)}#cyp .figs{grid-template-columns:repeat(2,minmax(0,1fr))}#cyp .avgrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){#cyp .avgrow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){#cyp .grid2,#cyp .paths{grid-template-columns:minmax(0,1fr)}#cyp .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#cyp .lstats{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){#cyp .advice,#cyp .steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){#cyp .figs,#cyp .pay{grid-template-columns:minmax(0,1fr)}#cyp .chart,#cyp .xl{gap:5px}#cyp .xl span{font-size:11.5px}#cyp .split span{font-size:13px;padding:0 8px}}
 @media(prefers-reduced-motion:no-preference){#cyp .col .stk{animation:grow .7s ease-out both;transform-origin:bottom}#cyp .track span,#cyp .ad .t span{animation:wide .8s ease-out both;transform-origin:left}@keyframes grow{from{transform:scaleY(0)}}@keyframes wide{from{transform:scaleX(0)}}}
@@ -132,6 +132,7 @@
 
   <section aria-labelledby="cyp-loanh">
     <div class="sh"><h2 id="cyp-loanh">The loans employees brought in</h2><p id="cyp-loansub"></p></div>
+    <div id="cyp-lstats" class="lstats"></div>
     <div id="cyp-split"></div>
     <div class="grid2">
       <div class="panel"><h3>Federal loans</h3><div class="tw" id="cyp-fed"></div></div>
@@ -169,7 +170,7 @@ const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
 const emp=k=>`${k} employee${k===1?'':'s'}`;
 const T=rows=>`<table><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n${r[2]?' g':''}">${esc(r[1])}</td></tr>`).join('')}</tbody></table>`;
 const fig=(l,v,s,g,x)=>`<div class="fg${g?' hi':''}"><p class="l">${esc(l)}</p><p class="v">${esc(v)}</p><p class="s">${esc(s||'')}</p>${x||''}</div>`;
-const avgs=items=>{const a=items.filter(i=>i[1]>0);return a.length?`<div class="avgrow"><p class="at">Average student debt</p>${a.map(([l,v,n])=>`<div><p class="al">${esc(l)}</p><p class="av">${esc(money(v))}</p>${n?`<p class="an">${esc(n)}</p>`:''}</div>`).join('')}</div>`:'';};
+const ls=(l,v,s,g)=>`<div class="ls${g?' hi':''}"><p class="l">${esc(l)}</p><p class="v">${esc(v)}</p><p class="s">${esc(s||'')}</p></div>`;
 
 function render(D){
   const now=Date.now(), M=(D.meetings||[]).filter(m=>m.status!=='canceled'), C=D.cases||[];
@@ -211,8 +212,7 @@ function render(D){
   $('figs').innerHTML=fig('Projected savings',money(all),`In today's dollars · Federal ${money(poSav+foSav)} · Private ${money(rfSav)}`,1)
     +fig('Student debt reviewed',money(debtTot),`Federal ${money(fedTot)} · Private ${money(privTot)}`)
     +fig('Projected forgiveness',money(sum(fg,c=>c.forgiven)),fg.length?`${emp(fg.length)}, ${money(avg(fg,c=>c.forgiven))} each on average · future dollars, in about ${yrs} years`:'None projected yet')
-    +fig('Return on the benefit',cost&&all>0?`${Math.round(all/cost)} to 1`:'—',cost&&all>0?`${money(all/cost)} saved per $1 spent · across ${emp(C.length)} reviewed`:'After the first review')
-    +avgs([['Per employee',C.length?debtTot/C.length:0,`Federal and Private loans combined, across all ${emp(C.length)}`]]);
+    +fig('Return on the benefit',cost&&all>0?`${Math.round(all/cost)} to 1`:'—',cost&&all>0?`${money(all/cost)} saved per $1 spent · across ${emp(C.length)} reviewed`:'After the first review');
 
   const pay=fed.filter(c=>c.cur>0);
 
@@ -252,7 +252,10 @@ function render(D){
   /* loans */
   const hh=C.map(c=>(c.inc27||0)+(c.sinc27||0)), dti=C.map((c,i)=>hh[i]>0?((c.debt||0)+(c.privDebt||0))/hh[i]:null).filter(x=>x!=null).sort((a,b)=>a-b);
   const mdti=dti.length?(dti.length%2?dti[(dti.length-1)/2]:(dti[dti.length/2-1]+dti[dti.length/2])/2):0;
-  $('loansub').textContent=`${money(debtTot)} across ${emp(C.length)}`+(dti.length?` · the median employee owes ${mdti.toFixed(1)}× their expected 2027 household income`:'');
+  $('loansub').textContent=`Federal and Private loans combined, across ${emp(C.length)}`;
+  $('lstats').innerHTML=debtTot?ls('Average student debt per employee',money(debtTot/C.length),'Federal and Private combined',1)
+    +ls('Total student debt',money(debtTot),`Across ${emp(C.length)}`)
+    +(dti.length?ls('Median debt to income',`${mdti.toFixed(1)}×`,'Debt compared with expected 2027 household income'):''):'';
 
   $('split').innerHTML=debtTot?`<div class="split">${fedTot?`<span style="flex:${fedTot};background:var(--navy2)">Federal ${pct(fedTot,debtTot)}</span>`:''}${privTot?`<span style="flex:${privTot};background:#7a5bd6">Private ${pct(privTot,debtTot)}</span>`:''}</div><div class="sk"></div>`:'';
   $('fed').innerHTML=!fed.length?'<p class="empty">None yet.</p>':T([
