@@ -263,7 +263,7 @@ function render(D){
   $('loansub').textContent=`Federal and Private loans combined, across ${emp(C.length)}`;
   $('lstats').innerHTML=debtTot?ls('Average student debt per employee',money(debtTot/C.length),'Federal and Private combined',1)
     +ls('Total student debt',money(debtTot),`Across ${emp(C.length)}`)
-    +(dti.length?ls('Median debt to income',`${mdti.toFixed(1)}×`,'Each employee\'s student debt compared with their own income (projected full-year pay for recent hires under $50,000)'):''):'';
+    +(dti.length?ls('Median debt to income',`${mdti.toFixed(1)}×`,'Each employee\'s student debt compared with their own income'):''):'';
 
   $('split').innerHTML=debtTot?`<div class="split">${fedTot?`<span style="flex:${fedTot};background:var(--navy2)">Federal ${pct(fedTot,debtTot)}</span>`:''}${privTot?`<span style="flex:${privTot};background:#7a5bd6">Private ${pct(privTot,debtTot)}</span>`:''}</div><div class="sk"></div>`:'';
   $('fed').innerHTML=!fed.length?'<p class="empty">None yet.</p>':T([
