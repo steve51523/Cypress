@@ -250,12 +250,12 @@ function render(D){
     +`</div>`;
 
   /* loans */
-  const hh=C.map(c=>(c.agi||0)>=50000?c.agi:(c.inc27||c.agi||0)), dti=C.map((c,i)=>hh[i]>0?((c.debt||0)+(c.privDebt||0))/hh[i]:null).filter(x=>x!=null).sort((a,b)=>a-b);
+  const hh=C.map(c=>(c.agi||0)>=50000?c.agi:(c.inc28||c.inc27||c.agi||0)), dti=C.map((c,i)=>hh[i]>0?((c.debt||0)+(c.privDebt||0))/hh[i]:null).filter(x=>x!=null).sort((a,b)=>a-b);
   const mdti=dti.length?(dti.length%2?dti[(dti.length-1)/2]:(dti[dti.length/2-1]+dti[dti.length/2])/2):0;
   $('loansub').textContent=`Federal and Private loans combined, across ${emp(C.length)}`;
   $('lstats').innerHTML=debtTot?ls('Average student debt per employee',money(debtTot/C.length),'Federal and Private combined',1)
     +ls('Total student debt',money(debtTot),`Across ${emp(C.length)}`)
-    +(dti.length?ls('Median debt to income',`${mdti.toFixed(1)}×`,'Each employee\'s student debt compared with their own income (next year\'s projected pay for recent hires under $50,000)'):''):'';
+    +(dti.length?ls('Median debt to income',`${mdti.toFixed(1)}×`,'Each employee\'s student debt compared with their own income (projected full-year pay for recent hires under $50,000)'):''):'';
 
   $('split').innerHTML=debtTot?`<div class="split">${fedTot?`<span style="flex:${fedTot};background:var(--navy2)">Federal ${pct(fedTot,debtTot)}</span>`:''}${privTot?`<span style="flex:${privTot};background:#7a5bd6">Private ${pct(privTot,debtTot)}</span>`:''}</div><div class="sk"></div>`:'';
   $('fed').innerHTML=!fed.length?'<p class="empty">None yet.</p>':T([
