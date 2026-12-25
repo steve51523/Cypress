@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T00:03:28-05:00",
+ "updated": "2026-12-25T00:04:06-05:00",
  "bookingUrl": "https://calendly.com/studentloansteve/cypress",
  "meetings": [
   {
@@ -56,6 +56,10 @@
   },
   {
    "start": "2027-01-11T18:00:00Z",
+   "status": "active"
+  },
+  {
+   "start": "2027-01-12T17:00:00Z",
    "status": "active"
   },
   {
@@ -192,21 +196,21 @@
   {
    "debt": 67996,
    "rate": 6.99,
-   "forgiven": 0,
-   "taxOnF": 0,
-   "end": "paid",
-   "plan": "RAP, save, pay off",
+   "forgiven": 80163,
+   "taxOnF": 20041,
+   "end": "idr",
+   "plan": "IBR (New)",
    "curPlan": "Standard",
-   "pv": 68693,
+   "pv": 62844,
    "stdPv": 81866,
    "cur": 789,
-   "first": 13,
+   "first": 0,
    "married": false,
    "filing": "",
    "curFiling": "",
    "agi": 15300,
    "sagi": 0,
-   "months": 95,
+   "months": 240,
    "privDebt": 50897,
    "privSave": 0,
    "privRate": 4.47,
